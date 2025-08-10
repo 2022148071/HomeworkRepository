@@ -73,7 +73,7 @@
         "price" : "$300",
         "priceint" : "300",
         "contents" : "Apple Watch",
-        "img" : " images/watch.png"
+        "img" : "images/watch.png"
     },
     {
         "name" : "watch se",

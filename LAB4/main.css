@@ -162,6 +162,12 @@ img{
     object-fit: scale-down;
 }
 
+/* Reduce rendering work for offscreen product items */
+.item{
+    content-visibility: auto;
+    contain-intrinsic-size: 300px 300px;
+}
+
 @media screen and (max-width : 480px){
 
     ul{ background-color: cornflowerblue;
