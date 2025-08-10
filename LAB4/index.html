@@ -2,163 +2,15 @@
 <html>
     <head>
         <link rel = "stylesheet" href = "main.css" type = "text/css">
+        <link rel="preload" href="product.json" as="fetch">
         <meta charset = "UTF-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
         <title>E-Electronic Shop</title>
-        <h1 class = "h1">Authorized Reseller</h1>
-    
-        <script>
-            document.addEventListener('DOMContentLoaded', function() {
-                fetch('product.json')
-                    .then(response => response.json())
-                    .then(json => base(json))
-                    .catch(error => {
-                        console.log(error)
-                    });
-                });
-    
-            function base(data) {
-    
-                var product = data;
-                init(data);
-    
-                function init(data) {
-                    const itemarea = document.querySelector(".mainarea");
-                    function categorizing(e) {
-                        e.preventDefault();
- 
-                        product = [];
-                        const type = document.getElementById("category").value;
-                        const keyword = document.getElementById("search_keyword").value;
-                        const tosort = document.getElementById("sort").value;
-    
-                        console.log(type, keyword);
-    
-
-                        if (type == "All") {        //키워드 검색
-                            if (keyword == "Search") { product = data; }
-                            else {
-                                for (let i = 0; i < data.length; i++) {
-                                    if (data[i].contents.toLowerCase().includes(keyword.toLowerCase())) {
-                                        product.push(data[i]);
-                                    }
-                                }
-                            }
-                        }
-                        else {                      //키워드 안 건드리고 카테고리 검색
-                            if (keyword == "Search") {
-                                for (let i = 0; i < data.length; i++) {
-                                    if (data[i].type.toLowerCase() == type.toLowerCase()) { product.push(data[i]); }
-                                }
-                            }
-                            else {                  //키워드 건드리고 카테고리 검색
-                                for (let i = 0; i < data.length; i++) {
-                                    if (data[i].type.toLowerCase() == type.toLowerCase() || data[i].contents.toLowerCase().includes(keyword.toLowerCase())) {
-                                        product.push(data[i]);
-                                    }
-                                }
-                            }
-                        }
-
-                        reset_items();
-                        // 결과가 없을 때
-                        if (product.length == 0) {
-                            const p = document.createElement('p');
-                            p.id = "No result. Sorry.";
-                            p.innerHTML = "Nothing Categorized.";
-                            itemarea.appendChild(p);
-                        }
-
-
-                        show_init(product);
-                    }
-    
-                    show_init(data);
-                    document.querySelector("#search_items").onclick = categorizing;
-    
-
-                    function show_init(product) {
-                        for (let i = 0; i < product.length; i++) {
-                            if (i < 6) {
-                                let div = document.createElement('div');
-                                let img = document.createElement('img');
-                                
-                                div.className = 'item';
-                                div.id = 'item ' + product[i].name;
-                                div.addEventListener('click', showContents);
-    
-                                img.id = 'phot ' + product[i].name;
-                                img.src = product[i].img;
-                                img.alt = product[i].contents;
-                                
-                                itemarea.appendChild(div);
-                                div.appendChild(img);
-                            }
-                        }
-                        
-                    }
-    
-
-                    function reset_items() {
-                        while (itemarea.hasChildNodes()) {
-                            itemarea.removeChild(itemarea.firstChild);
-                        }
-                    }
-    
-                    
-                }
-    
-                function showContents(e) {
-                        // Show items when click event happens
-                        let product_name = e.currentTarget.id.substr(5);
-                        if (document.getElementById('phot ' + product_name).style.opacity != 0.4) {
-                            for (let i = 0; i < data.length; i++) {
-                                if (product_name == data[i].name) {
-                                    document.getElementById('phot ' + product_name).style.opacity = 0.4;
-                                    let elem = document.createElement('p');
-                                    elem.innerHTML = data[i].contents + " <br> " + data[i].price;
-                                    document.getElementById('item ' + product_name).appendChild(elem);
-                                    elem.style.textAlign = "center";
-                                    elem.style.position = "relative";
-                                    elem.style.top = "-30%";
-                                    elem.style.backgroundColor = "rgba(255,255,255,0.2)";
-                                    break;
-                                }
-                            }
-                        }
-                        
-                    }
-                window.onscroll = () => {
-                    if (window.innerHeight + window.scrollY >= document.body.offsetHeight) {
-
-                        let elem_num = document.querySelector(".mainarea").childElementCount;
-                        let new_product = product.slice(elem_num);
-
-                        for (let i = 0; i < new_product.length; i++) {
-                            if (i < 6) {
-                                let div = document.createElement('div');
-                                let img = document.createElement('img');
-                                
-                                div.className = 'item';
-                                div.id = 'item ' + new_product[i].name;
-                                div.addEventListener('click', showContents);
-    
-                                img.id = 'phot ' + new_product[i].name;
-                                img.src = new_product[i].img;
-                                img.alt = new_product[i].contents;
-                                
-                                document.querySelector(".mainarea").appendChild(div);
-                                div.appendChild(img);
-                            }
-                        }
-                    }
-                }
-            }
-    
-        </script>
     </head>
 
     <body>
 
+        <h1 class = "h1">Authorized Reseller</h1>
 
         <nav>
             <ul>
@@ -254,20 +106,178 @@
                     introduction of my commerce shop
                     This shop is authorized seller
                     from Apple inc.
-                    introduction of my commerce shop
-                    This shop is authorized seller
-                    from Apple inc.
-                    introduction of my commerce shop
-                    This shop is authorized seller
-                    from Apple inc.
-                    introduction of my commerce shop
-                    This shop is authorized seller
-                    from Apple inc.
-                    introduction of my commerce shop
-                    This shop is authorized seller
-                    from Apple inc.
                 </div>
             </div>
         </div>
+        <div id="sentinel" aria-hidden="true" style="height:1px;"></div>
+
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                fetch('product.json')
+                    .then(response => response.json())
+                    .then(json => base(json))
+                    .catch(error => {
+                        console.log(error)
+                    });
+                });
+    
+            function base(data) {
+    
+                var product = data;
+                let isLoading = false;
+                let observer;
+                init(data);
+    
+                function init(data) {
+                    const itemarea = document.querySelector(".mainarea");
+                    function categorizing(e) {
+                        e.preventDefault();
+ 
+                        product = [];
+                        const type = document.getElementById("category").value;
+                        const keyword = document.getElementById("search_keyword").value;
+                        const tosort = document.getElementById("sort").value;
+    
+                        console.log(type, keyword);
+
+
+                        if (type == "All") {        //키워드 검색
+                            if (keyword == "Search") { product = data; }
+                            else {
+                                for (let i = 0; i < data.length; i++) {
+                                    if (data[i].contents.toLowerCase().includes(keyword.toLowerCase())) {
+                                        product.push(data[i]);
+                                    }
+                                }
+                            }
+                        }
+                        else {                      //키워드 안 건드리고 카테고리 검색
+                            if (keyword == "Search") {
+                                for (let i = 0; i < data.length; i++) {
+                                    if (data[i].type.toLowerCase() == type.toLowerCase()) { product.push(data[i]); }
+                                }
+                            }
+                            else {                  //키워드 건드리고 카테고리 검색
+                                for (let i = 0; i < data.length; i++) {
+                                    if (data[i].type.toLowerCase() == type.toLowerCase() || data[i].contents.toLowerCase().includes(keyword.toLowerCase())) {
+                                        product.push(data[i]);
+                                    }
+                                }
+                            }
+                        }
+
+                        reset_items();
+                        // 결과가 없을 때
+                        if (product.length == 0) {
+                            const p = document.createElement('p');
+                            p.id = "No result. Sorry.";
+                            p.innerHTML = "Nothing Categorized.";
+                            itemarea.appendChild(p);
+                        }
+
+
+                        show_init(product);
+                    }
+    
+                    show_init(data);
+                    document.querySelector("#search_items").onclick = categorizing;
+
+                    // Setup IntersectionObserver for infinite scroll
+                    const sentinel = document.getElementById('sentinel');
+                    if (!observer && sentinel) {
+                        observer = new IntersectionObserver((entries) => {
+                            const intersecting = entries.some(e => e.isIntersecting);
+                            if (!intersecting || isLoading) return;
+                            isLoading = true;
+
+                            let elem_num = document.querySelector(".mainarea").childElementCount;
+                            let new_product = product.slice(elem_num);
+
+                            for (let i = 0; i < new_product.length; i++) {
+                                if (i < 6) {
+                                    let div = document.createElement('div');
+                                    let img = document.createElement('img');
+                                    
+                                    div.className = 'item';
+                                    div.id = 'item ' + new_product[i].name;
+                                    div.addEventListener('click', showContents);
+    
+                                    img.id = 'phot ' + new_product[i].name;
+                                    img.src = new_product[i].img;
+                                    img.alt = new_product[i].contents;
+                                    img.loading = 'lazy';
+                                    img.decoding = 'async';
+                                    img.width = 300;
+                                    img.height = 300;
+                                    
+                                    document.querySelector(".mainarea").appendChild(div);
+                                    div.appendChild(img);
+                                }
+                            }
+
+                            isLoading = false;
+                        }, { root: null, rootMargin: '200px', threshold: 0 });
+                        observer.observe(sentinel);
+                    }
+
+
+                    function show_init(product) {
+                        for (let i = 0; i < product.length; i++) {
+                            if (i < 6) {
+                                let div = document.createElement('div');
+                                let img = document.createElement('img');
+                                
+                                div.className = 'item';
+                                div.id = 'item ' + product[i].name;
+                                div.addEventListener('click', showContents);
+    
+                                img.id = 'phot ' + product[i].name;
+                                img.src = product[i].img;
+                                img.alt = product[i].contents;
+                                img.loading = 'lazy';
+                                img.decoding = 'async';
+                                img.width = 300;
+                                img.height = 300;
+                                
+                                itemarea.appendChild(div);
+                                div.appendChild(img);
+                            }
+                        }
+                        
+                    }
+    
+
+                    function reset_items() {
+                        while (itemarea.hasChildNodes()) {
+                            itemarea.removeChild(itemarea.firstChild);
+                        }
+                    }
+    
+                    
+                }
+    
+                function showContents(e) {
+                        // Show items when click event happens
+                        let product_name = e.currentTarget.id.substr(5);
+                        if (document.getElementById('phot ' + product_name).style.opacity != 0.4) {
+                            for (let i = 0; i < data.length; i++) {
+                                if (product_name == data[i].name) {
+                                    document.getElementById('phot ' + product_name).style.opacity = 0.4;
+                                    let elem = document.createElement('p');
+                                    elem.innerHTML = data[i].contents + " <br> " + data[i].price;
+                                    document.getElementById('item ' + product_name).appendChild(elem);
+                                    elem.style.textAlign = "center";
+                                    elem.style.position = "relative";
+                                    elem.style.top = "-30%";
+                                    elem.style.backgroundColor = "rgba(255,255,255,0.2)";
+                                    break;
+                                }
+                            }
+                        }
+                        
+                    }
+            }
+    
+        </script>
     </body>
 </html>
